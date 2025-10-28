@@ -133,18 +133,25 @@ export default function RequestAccessPage() {
             </Grid>
           )}
           <Grid item xs={12}>
-            <Input
-              disableUnderline
-              placeholder="Enter Email"
-              className={classes.input}
-              onChange={(event) => setUserDetails(event.target.value)}
-            />
-            <Button
-              className={classes.requestAccessBtn}
-              onClick={() => onSubmit()}
+            <Box
+              display="flex"
+              alignItems="center"
+              justifyContent={isMobileDevice ? 'center' : 'flex-start'}
+              style={{ gap: 10, flexWrap: 'nowrap' }}
             >
-              Request Invite
-            </Button>
+              <Input
+                disableUnderline
+                placeholder="Enter Email"
+                className={classes.input}
+                onChange={(event) => setUserDetails(event.target.value)}
+              />
+              <Button
+                className={classes.requestAccessBtn}
+                onClick={() => onSubmit()}
+              >
+                Request Invite
+              </Button>
+            </Box>
             {duplicate}
           </Grid>
           <Grid item xs={12}>
